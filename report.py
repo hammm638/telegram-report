@@ -94,7 +94,8 @@ def step(num, total, label):
 
 def ask(label, optional=False):
     tag = f" {DIM}{C_GRAY}(opsional){RESET}" if optional else ""
-    return input(f"  {C_CYAN}❯{RESET} {C_WHITE}{label}{RESET}{tag}{C_CYAN}: {RESET}").strip()
+    raw = input(f"  {C_CYAN}❯{RESET} {C_WHITE}{label}{RESET}{tag}{C_CYAN}: {RESET}")
+    return re.sub(r"\x1b\[[0-9;]*[A-Za-z~]", "", raw).strip()
 
 
 def yesno(label, default=False):
@@ -326,7 +327,8 @@ def main():
 
     # ── 2. Alasan
     step(2, total, "Alasan Laporan")
-    reason = multiline_input("Jelaskan alasan laporan:")
+    print(f"  {DIM}{C_GRAY}Tulis alasannya lalu tekan Enter (cukup 1 paragraf).{RESET}")
+    reason = ask("Alasan laporan")
     if not reason:
         err("Alasan laporan wajib diisi.")
         return
